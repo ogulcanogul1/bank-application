@@ -9,6 +9,9 @@ public class Address {
 
     private String addressDetails;
 
+    public Address(){
+
+    }
 
     void validateAddress(){
         if(this.city == null || this.city.isEmpty()){

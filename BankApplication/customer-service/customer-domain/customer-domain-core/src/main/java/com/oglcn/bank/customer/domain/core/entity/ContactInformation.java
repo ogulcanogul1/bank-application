@@ -34,7 +34,7 @@ public class ContactInformation {
 
         String email = this.email;
 
-        if (email.contains("@")) {
+        if (!email.contains("@")) {
             throw new IllegalArgumentException("Invalid email format. Email must contain '@' symbol.");
         }
     }

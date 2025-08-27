@@ -10,8 +10,8 @@ import java.util.UUID;
 
 public class Customer extends AggregateRoot<CustomerId> {
 
-    private final String firstName;
-    private final String lastName;
+    private String firstName;
+    private String lastName;
 
     private Address address;
     private ContactInformation contactInformation;
@@ -19,6 +19,27 @@ public class Customer extends AggregateRoot<CustomerId> {
     private ZonedDateTime createdAt;
     private CustomerStatus customerStatus;
 
+    private void setIdentityAndState(ZonedDateTime createdAt, CustomerStatus customerStatus) {
+        this.createdAt = createdAt;
+        this.customerStatus = customerStatus;
+    }
+
+    public Customer(String firstName, String lastName, Address address, ContactInformation contactInformation, ZonedDateTime createdAt, CustomerStatus customerStatus) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.address = address;
+        this.contactInformation = contactInformation;
+        this.createdAt = createdAt;
+        this.customerStatus = customerStatus;
+    }
+
+    public ZonedDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public CustomerStatus getCustomerStatus() {
+        return customerStatus;
+    }
 
     private Customer (Builder builder) {
         super.setId(builder.id);
@@ -135,6 +156,10 @@ public class Customer extends AggregateRoot<CustomerId> {
         return contactInformation;
     }
 
+    public static Builder builder() {
+        return new Builder();
+    }
+
     public static final class Builder {
         private String firstName;
         private String lastName;
@@ -143,10 +168,6 @@ public class Customer extends AggregateRoot<CustomerId> {
         private CustomerId id;
 
         private Builder() {
-        }
-
-        public static Builder aCustomer() {
-            return new Builder();
         }
 
         public Builder withFirstName(String firstName) {
@@ -175,6 +196,7 @@ public class Customer extends AggregateRoot<CustomerId> {
         }
 
         public Customer build() {
+            // Nesne oluşturulmadan önce burada doğrulamalar yapılabilir.
             return new Customer(this);
         }
     }

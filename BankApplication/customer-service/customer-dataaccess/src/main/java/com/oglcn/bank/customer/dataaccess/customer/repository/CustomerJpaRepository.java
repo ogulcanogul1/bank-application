@@ -1,9 +1,11 @@
 package com.oglcn.bank.customer.dataaccess.customer.repository;
 
-import com.oglcn.bank.customer.domain.core.entity.Customer;
+import com.oglcn.bank.customer.dataaccess.customer.entity.CustomerEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.UUID;
 
-public interface CustomerJpaRepository extends JpaRepository<Customer, UUID> {
+@Repository
+public interface CustomerJpaRepository extends JpaRepository<CustomerEntity, UUID> {
 }

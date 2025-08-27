@@ -1,0 +1,25 @@
+package com.oglcn.bank.customer.application.service.mapper;
+
+import com.oglcn.bank.customer.application.service.dto.CreateCustomerRequest;
+import com.oglcn.bank.customer.application.service.dto.CreateCustomerResponse;
+import com.oglcn.bank.customer.domain.core.entity.Customer;
+import org.springframework.stereotype.Component;
+
+@Component
+public class CustomerDataMapper {
+
+    public Customer createCustomerRequestToCustomer(CreateCustomerRequest createCustomerRequest){
+        return Customer.builder()
+                .withFirstName(createCustomerRequest.getFirstName())
+                .withLastName(createCustomerRequest.getLastName())
+                .withAddress(createCustomerRequest.getAddress())
+                .withContactInformation(createCustomerRequest.getContactInformation())
+                .build();
+
+    }
+
+    public CreateCustomerResponse customerToCreateCustomerResponse(Customer customer){
+        return new CreateCustomerResponse(customer.getId());
+    }
+
+}

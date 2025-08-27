@@ -39,6 +39,7 @@
             <groupId>com.oglcn.bank</groupId>
             <artifactId>customer-domain-core</artifactId>
         </dependency>
+
         <dependency>
             <groupId>com.oglcn.bank</groupId>
             <artifactId>customer-application-service</artifactId>

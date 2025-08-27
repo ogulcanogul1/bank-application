@@ -4,12 +4,18 @@ import com.oglcn.bank.customer.domain.core.entity.Address;
 import com.oglcn.bank.customer.domain.core.entity.ContactInformation;
 import com.oglcn.bank.valueobject.CustomerStatus;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.ZonedDateTime;
 import java.util.UUID;
 
 @Entity
 @Table(name = "customers")
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class CustomerEntity {
 
     @Id

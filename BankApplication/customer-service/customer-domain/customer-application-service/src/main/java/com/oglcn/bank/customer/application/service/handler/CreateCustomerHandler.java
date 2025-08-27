@@ -2,12 +2,31 @@ package com.oglcn.bank.customer.application.service.handler;
 
 import com.oglcn.bank.customer.application.service.dto.CreateCustomerRequest;
 import com.oglcn.bank.customer.application.service.dto.CreateCustomerResponse;
+import com.oglcn.bank.customer.application.service.mapper.CustomerDataMapper;
+import com.oglcn.bank.customer.application.service.ports.output.CustomerRepository;
+import com.oglcn.bank.customer.domain.core.CustomerDomainService;
+import com.oglcn.bank.customer.domain.core.entity.Customer;
+import com.oglcn.bank.customer.domain.core.event.CustomerCreatedEvent;
+import com.oglcn.bank.event.DomainEvent;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
+@RequiredArgsConstructor
+@Component
 public class CreateCustomerHandler {
 
+    private final DomainEvent<Object> customerCreatedEvent;
+    private final CustomerDomainService customerDomainService;
+    private final CustomerRepository customerRepository;
+    private final CustomerDataMapper customerDataMapper;
+
     public CreateCustomerResponse createCustomer(CreateCustomerRequest createCustomerRequest){
+        Customer customer = customerDataMapper.createCustomerRequestToCustomer(createCustomerRequest);
+        CustomerCreatedEvent event = customerDomainService.validateAndInitiateCustomer(customer);
+        customerRepository.saveCustomer(customer);
 
-        createCustomerRequest.
+        customerCreatedEvent.publish(event);
 
+       return customerDataMapper.customerToCreateCustomerResponse(customer);
     }
 }

@@ -76,20 +76,23 @@ public class Account extends AggregateRoot<AccountId> {
         return closingDate;
     }
 
-    private Account(builder builder) {
+    private Account(Builder builder) {
         super.setId(builder.id);
-        customerId = builder.customerId;
-        accountNumber = builder.accountNumber;
-        money = builder.money;
-        accountType = builder.accountType;
-        accountStatus = builder.accountStatus;
-        currency = builder.currency;
-        openingDate = builder.openingDate;
-        closingDate = builder.closingDate;
+        this.customerId = builder.customerId;
+        this.accountNumber = builder.accountNumber;
+        this.money = builder.money;
+        this.accountType = builder.accountType;
+        this.accountStatus = builder.accountStatus;
+        this.currency = builder.currency;
+        this.openingDate = builder.openingDate;
+        this.closingDate = builder.closingDate;
     }
 
+    public static Builder builder() {
+        return new Builder();
+    }
 
-    public static final class builder {
+    public static final class Builder {
         private CustomerId customerId;
         private String accountNumber;
         private Money money;
@@ -100,54 +103,50 @@ public class Account extends AggregateRoot<AccountId> {
         private ZonedDateTime closingDate;
         private AccountId id;
 
-        private builder() {
+        private Builder() {
         }
 
-        public static builder anAccount() {
-            return new builder();
-        }
-
-        public builder withCustomerId(CustomerId customerId) {
+        public Builder withCustomerId(CustomerId customerId) {
             this.customerId = customerId;
             return this;
         }
 
-        public builder withAccountNumber(String accountNumber) {
+        public Builder withAccountNumber(String accountNumber) {
             this.accountNumber = accountNumber;
             return this;
         }
 
-        public builder withMoney(Money money) {
+        public Builder withMoney(Money money) {
             this.money = money;
             return this;
         }
 
-        public builder withAccountType(AccountType accountType) {
+        public Builder withAccountType(AccountType accountType) {
             this.accountType = accountType;
             return this;
         }
 
-        public builder withAccountStatus(AccountStatus accountStatus) {
+        public Builder withAccountStatus(AccountStatus accountStatus) {
             this.accountStatus = accountStatus;
             return this;
         }
 
-        public builder withCurrency(Currency currency) {
+        public Builder withCurrency(Currency currency) {
             this.currency = currency;
             return this;
         }
 
-        public builder withOpeningDate(ZonedDateTime openingDate) {
+        public Builder withOpeningDate(ZonedDateTime openingDate) {
             this.openingDate = openingDate;
             return this;
         }
 
-        public builder withClosingDate(ZonedDateTime closingDate) {
+        public Builder withClosingDate(ZonedDateTime closingDate) {
             this.closingDate = closingDate;
             return this;
         }
 
-        public builder withId(AccountId id) {
+        public Builder withId(AccountId id) {
             this.id = id;
             return this;
         }

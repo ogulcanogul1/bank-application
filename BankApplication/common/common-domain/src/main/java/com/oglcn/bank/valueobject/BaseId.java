@@ -9,11 +9,11 @@ public abstract class BaseId<T> {
         this.value = value;
     }
 
-    protected T getId() {
+    public T getValue() {
         return value;
     }
 
-    protected void setId(T value) {
+    public void setValue(T value) {
         this.value = value;
     }
 
