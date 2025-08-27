@@ -10,5 +10,8 @@ public interface CustomerRepository {
 
     Customer saveCustomer(Customer customer);
     Optional<Customer> findById(UUID customerId);
+    Optional<Customer> findByEmail(String email);
 
+    boolean existByEmail(String email);
+    boolean existByPhoneNumber(String phoneNumber);
 }

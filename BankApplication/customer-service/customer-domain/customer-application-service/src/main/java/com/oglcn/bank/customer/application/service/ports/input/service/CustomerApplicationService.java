@@ -11,4 +11,6 @@ public interface CustomerApplicationService {
 
     CreateCustomerResponse createCustomer(CreateCustomerRequest createCustomerRequest);
     CustomerDto getCustomerById(UUID customerId);
+
+    CustomerDto getCustomerByEmail(String email);
 }

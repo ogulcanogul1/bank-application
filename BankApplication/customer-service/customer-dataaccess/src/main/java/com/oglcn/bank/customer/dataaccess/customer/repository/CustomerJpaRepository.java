@@ -8,4 +8,7 @@ import java.util.UUID;
 
 @Repository
 public interface CustomerJpaRepository extends JpaRepository<CustomerEntity, UUID> {
+    CustomerEntity findByContactInformation_Email(String email);
+    boolean existsByContactInformation_Email(String email);
+    boolean existsByContactInformation_PhoneNumber(String phoneNumber);
 }

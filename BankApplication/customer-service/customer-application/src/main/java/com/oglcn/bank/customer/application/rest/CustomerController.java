@@ -36,4 +36,11 @@ public class CustomerController {
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
+    @GetMapping("/email/{email}")
+    public ResponseEntity<ApiResponse<CustomerDto>> getCustomerByEmail(@PathVariable String email) {
+        CustomerDto customerDto = customerApplicationService.getCustomerByEmail(email);
+        ApiResponse<CustomerDto> response = ApiResponse.success(customerDto,"Customer found successfully");
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
 }

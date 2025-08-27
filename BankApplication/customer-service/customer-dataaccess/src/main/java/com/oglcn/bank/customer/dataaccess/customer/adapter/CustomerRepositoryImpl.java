@@ -14,8 +14,29 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Repository
 public class CustomerRepositoryImpl implements CustomerRepository {
+
+
     private final CustomerJpaRepository customerJpaRepository;
     private final CustomerDataAccessMapper customerDataAccessMapper;
+
+
+    @Override
+    public Optional<Customer> findByEmail(String email) {
+        CustomerEntity customerEntity = customerJpaRepository.findByContactInformation_Email(email);
+        Customer customer = customerDataAccessMapper.customerEntityToCustomer(customerEntity);
+        return Optional.of(customer);
+    }
+
+    @Override
+    public boolean existByEmail(String email) {
+        return customerJpaRepository.existsByContactInformation_Email(email);
+    }
+
+    @Override
+    public boolean existByPhoneNumber(String phoneNumber) {
+        return customerJpaRepository.existsByContactInformation_PhoneNumber(phoneNumber);
+    }
+
     @Override
     public Customer saveCustomer(Customer customer) {
 
