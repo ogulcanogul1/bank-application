@@ -8,14 +8,46 @@
     </parent>
 
     <artifactId>account-service</artifactId>
-    <packaging>jar</packaging>
+    <packaging>pom</packaging>
 
     <name>account-service</name>
     <url>http://maven.apache.org</url>
+    <modules>
+        <module>account-application</module>
+        <module>account-container</module>
+        <module>account-dataaccess</module>
+        <module>account-domain</module>
+        <module>account-domain/account-application-service</module>
+        <module>account-domain/account-domain-core</module>
+    </modules>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.version>1.0-SNAPSHOT</project.version>
+        <lombok.version>1.18.38</lombok.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter</artifactId>
+                <version>3.5.5</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </dependency>
+
+
+
+
+
+        </dependencies>
+    </dependencyManagement>
+
 
     <dependencies>
         <dependency>
@@ -25,4 +57,6 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+
 </project>

@@ -11,4 +11,6 @@ public interface CustomerJpaRepository extends JpaRepository<CustomerEntity, UUI
     CustomerEntity findByContactInformation_Email(String email);
     boolean existsByContactInformation_Email(String email);
     boolean existsByContactInformation_PhoneNumber(String phoneNumber);
+
+    CustomerEntity findByContactInformation_PhoneNumber(String phoneNumber);
 }

@@ -14,7 +14,7 @@ public class GetCustomerByEmailHandler {
     private final CustomerRepository customerRepository;
     private final CustomerDataMapper customerDataMapper;
 
-    public CustomerDto getCustomerByEmail(
+    public CustomerDto handle(
             String email
     ){
         Customer customer = customerRepository.findByEmail(email)

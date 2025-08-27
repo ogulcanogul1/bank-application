@@ -17,7 +17,7 @@ public class GetCustomerByIdHandler {
 
     private final CustomerDataMapper customerDataMapper;
 
-    public CustomerDto getCustomerById(UUID customerId) {
+    public CustomerDto handle(UUID customerId) {
         Customer customer = customerRepository.findById(customerId)
                 .orElseThrow(() -> new RuntimeException("Customer not found with id: " + customerId));
 

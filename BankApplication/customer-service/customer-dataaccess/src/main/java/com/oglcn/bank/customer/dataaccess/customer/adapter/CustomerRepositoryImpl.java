@@ -21,6 +21,12 @@ public class CustomerRepositoryImpl implements CustomerRepository {
 
 
     @Override
+    public Optional<Customer> findByPhoneNumber(String phoneNumber) {
+        CustomerEntity customerEntity = customerJpaRepository.findByContactInformation_PhoneNumber(phoneNumber);
+        return Optional.ofNullable(customerDataAccessMapper.customerEntityToCustomer(customerEntity));
+    }
+
+    @Override
     public Optional<Customer> findByEmail(String email) {
         CustomerEntity customerEntity = customerJpaRepository.findByContactInformation_Email(email);
         Customer customer = customerDataAccessMapper.customerEntityToCustomer(customerEntity);

@@ -1,22 +1,31 @@
-package com.oglcn.bank.customer.domain.core.entity;
+package com.oglcn.bank.account.application.domain.core.entity;
 
 import com.oglcn.bank.entity.AggregateRoot;
 import com.oglcn.bank.valueobject.*;
 
 import java.time.ZonedDateTime;
+import java.util.UUID;
 
 public class Account extends AggregateRoot<AccountId> {
 
     private final CustomerId customerId;
     private final String accountNumber;
     private final AccountType accountType;
-    private final ZonedDateTime openingDate;
-    private final Currency currency;
 
     private Money money;
     private AccountStatus accountStatus;
+    private ZonedDateTime openingDate;
+    private ZonedDateTime inactiveDate;
     private ZonedDateTime closingDate;
 
+
+
+    public void initialiazeAccount(){
+        super.setId(new AccountId(UUID.randomUUID()));
+        accountSetActive();
+        openingDate=ZonedDateTime.now();
+        money = Money.ZERO;
+    }
 
     public void accountSetActive(){
 
@@ -33,6 +42,7 @@ public class Account extends AggregateRoot<AccountId> {
             throw new IllegalStateException("Account is already inactive");
         }
         this.accountStatus = AccountStatus.INACTIVE;
+        this.inactiveDate = ZonedDateTime.now();
     }
 
     public void accountSetClosed(){
@@ -64,9 +74,7 @@ public class Account extends AggregateRoot<AccountId> {
         return accountStatus;
     }
 
-    public Currency getCurrency() {
-        return currency;
-    }
+
 
     public ZonedDateTime getOpeningDate() {
         return openingDate;
@@ -74,6 +82,9 @@ public class Account extends AggregateRoot<AccountId> {
 
     public ZonedDateTime getClosingDate() {
         return closingDate;
+    }
+    public ZonedDateTime getInactiveDate() {
+        return inactiveDate;
     }
 
     private Account(Builder builder) {
@@ -83,9 +94,6 @@ public class Account extends AggregateRoot<AccountId> {
         this.money = builder.money;
         this.accountType = builder.accountType;
         this.accountStatus = builder.accountStatus;
-        this.currency = builder.currency;
-        this.openingDate = builder.openingDate;
-        this.closingDate = builder.closingDate;
     }
 
     public static Builder builder() {
@@ -98,9 +106,6 @@ public class Account extends AggregateRoot<AccountId> {
         private Money money;
         private AccountType accountType;
         private AccountStatus accountStatus;
-        private Currency currency;
-        private ZonedDateTime openingDate;
-        private ZonedDateTime closingDate;
         private AccountId id;
 
         private Builder() {
@@ -128,21 +133,6 @@ public class Account extends AggregateRoot<AccountId> {
 
         public Builder withAccountStatus(AccountStatus accountStatus) {
             this.accountStatus = accountStatus;
-            return this;
-        }
-
-        public Builder withCurrency(Currency currency) {
-            this.currency = currency;
-            return this;
-        }
-
-        public Builder withOpeningDate(ZonedDateTime openingDate) {
-            this.openingDate = openingDate;
-            return this;
-        }
-
-        public Builder withClosingDate(ZonedDateTime closingDate) {
-            this.closingDate = closingDate;
             return this;
         }
 

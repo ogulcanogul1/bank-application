@@ -1,10 +1,9 @@
 package com.oglcn.bank.customer.application.rest;
 
-import com.oglcn.bank.customer.application.service.dto.CreateCustomerRequest;
-import com.oglcn.bank.customer.application.service.dto.CreateCustomerResponse;
-import com.oglcn.bank.customer.application.service.dto.CustomerDto;
+import com.oglcn.bank.customer.application.service.dto.*;
 import com.oglcn.bank.customer.application.service.ports.input.service.CustomerApplicationService;
 import com.oglcn.bank.response.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +20,7 @@ public class CustomerController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<CreateCustomerResponse>> createCustomer(
-            @RequestBody CreateCustomerRequest createCustomerRequest) {
+            @Valid @RequestBody CreateCustomerRequest createCustomerRequest) {
         CreateCustomerResponse createCustomerResponse = customerApplicationService.createCustomer(createCustomerRequest);
         ApiResponse<CreateCustomerResponse> response = ApiResponse.success(createCustomerResponse,
                 "Customer created successfully");
@@ -41,6 +40,23 @@ public class CustomerController {
     public ResponseEntity<ApiResponse<CustomerDto>> getCustomerByEmail(@PathVariable String email) {
         CustomerDto customerDto = customerApplicationService.getCustomerByEmail(email);
         ApiResponse<CustomerDto> response = ApiResponse.success(customerDto,"Customer found successfully");
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/phoneNumber/{phoneNumber}")
+    public ResponseEntity<ApiResponse<CustomerDto>> getCustomerByPhone(@PathVariable String phoneNumber) {
+        CustomerDto customerDto = customerApplicationService.getCustomerByPhone(phoneNumber);
+        ApiResponse<CustomerDto> response = ApiResponse.success(customerDto,"Customer found successfully");
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @PutMapping("/{customerId}")
+    public ResponseEntity<ApiResponse<UpdateCustomerResponse>> updateCustomer(@PathVariable UUID customerId, @Valid @RequestBody UpdateCustomerRequest updateRequest) {
+
+        UpdateCustomerResponse customerResponse = customerApplicationService.updateCustomer(customerId,updateRequest);
+
+        ApiResponse<UpdateCustomerResponse> response = ApiResponse.success(customerResponse,"Customer updated successfully");
+
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }

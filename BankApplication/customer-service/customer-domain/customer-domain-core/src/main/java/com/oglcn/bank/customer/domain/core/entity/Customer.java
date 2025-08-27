@@ -24,7 +24,8 @@ public class Customer extends AggregateRoot<CustomerId> {
         this.customerStatus = customerStatus;
     }
 
-    public Customer(String firstName, String lastName, Address address, ContactInformation contactInformation, ZonedDateTime createdAt, CustomerStatus customerStatus) {
+    public Customer(UUID customerId,String firstName, String lastName, Address address, ContactInformation contactInformation, ZonedDateTime createdAt, CustomerStatus customerStatus) {
+        super.setId(new CustomerId(customerId));
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;

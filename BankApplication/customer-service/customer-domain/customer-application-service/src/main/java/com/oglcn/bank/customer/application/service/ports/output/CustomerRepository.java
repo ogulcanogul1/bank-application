@@ -14,4 +14,5 @@ public interface CustomerRepository {
 
     boolean existByEmail(String email);
     boolean existByPhoneNumber(String phoneNumber);
+    Optional<Customer> findByPhoneNumber(String phoneNumber);
 }

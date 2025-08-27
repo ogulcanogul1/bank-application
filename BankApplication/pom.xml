@@ -38,7 +38,6 @@
   <dependencyManagement>
 
       <dependencies>
-
           <dependency>
               <groupId>org.postgresql</groupId>
               <artifactId>postgresql</artifactId>
@@ -61,7 +60,7 @@
               <groupId>org.projectlombok</groupId>
               <artifactId>lombok</artifactId>
               <version>${lombok.version}</version>
-              <optional>true</optional>
+              <scope>provided</scope>
           </dependency>
 
           <dependency>
@@ -110,10 +109,62 @@
             <version>${project.version}</version>
           </dependency>
 
+
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>account-application</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>account-application-service</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>account-domain-core</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>account-dataaccess</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>account-container</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+
       </dependencies>
   </dependencyManagement>
 
-  <dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                    <compilerArgs>
+                        <arg>-parameters</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+
+    <dependencies>
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>

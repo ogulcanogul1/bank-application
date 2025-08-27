@@ -1,5 +1,7 @@
 package com.oglcn.bank.customer.domain.core;
 
+import com.oglcn.bank.customer.domain.core.entity.Address;
+import com.oglcn.bank.customer.domain.core.entity.ContactInformation;
 import com.oglcn.bank.customer.domain.core.entity.Customer;
 import com.oglcn.bank.customer.domain.core.event.CustomerCreatedEvent;
 
@@ -28,6 +30,12 @@ public class CustomerDomainServiceImpl implements CustomerDomainService {
     @Override
     public void closeCustomer(Customer customer) {
         customer.closeCustomer();
+    }
+
+    @Override
+    public void updateContactInformationAndAddress(Customer customer,ContactInformation contactInformation, Address address) {
+        customer.updateAddress(address);
+        customer.updateContactInformation(contactInformation);
     }
 
 

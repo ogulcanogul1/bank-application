@@ -5,8 +5,7 @@ import com.oglcn.bank.customer.domain.core.entity.ContactInformation;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
-@Getter
-@Setter
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder

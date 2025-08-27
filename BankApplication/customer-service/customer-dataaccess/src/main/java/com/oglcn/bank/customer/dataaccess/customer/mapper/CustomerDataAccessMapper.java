@@ -10,6 +10,7 @@ public class CustomerDataAccessMapper {
     public Customer customerEntityToCustomer(CustomerEntity customerEntity) {
 
         return new Customer(
+                customerEntity.getId(),
                 customerEntity.getFirstName(),
                 customerEntity.getLastName(),
                 customerEntity.getAddress(),
