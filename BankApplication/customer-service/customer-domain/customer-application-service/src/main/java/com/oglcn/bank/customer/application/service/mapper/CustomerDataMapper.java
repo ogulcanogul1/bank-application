@@ -2,6 +2,7 @@ package com.oglcn.bank.customer.application.service.mapper;
 
 import com.oglcn.bank.customer.application.service.dto.CreateCustomerRequest;
 import com.oglcn.bank.customer.application.service.dto.CreateCustomerResponse;
+import com.oglcn.bank.customer.application.service.dto.CustomerDto;
 import com.oglcn.bank.customer.domain.core.entity.Customer;
 import org.springframework.stereotype.Component;
 
@@ -20,6 +21,17 @@ public class CustomerDataMapper {
 
     public CreateCustomerResponse customerToCreateCustomerResponse(Customer customer){
         return new CreateCustomerResponse(customer.getId());
+    }
+
+    public CustomerDto customerToCustomerDto(Customer customer){
+        return new CustomerDto(
+                customer.getFirstName(),
+                customer.getLastName(),
+                customer.getAddress(),
+                customer.getContactInformation(),
+                customer.getCreatedAt(),
+                customer.getCustomerStatus()
+        );
     }
 
 }

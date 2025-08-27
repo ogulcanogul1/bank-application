@@ -30,7 +30,10 @@ public class CustomerController {
 
     @GetMapping("/{customerId}")
     public ResponseEntity<ApiResponse<CustomerDto>> getCustomerById(@PathVariable UUID customerId) {
-//        customerApplicationService.
-        return null;
+        CustomerDto customerDto =  customerApplicationService.getCustomerById(customerId);
+
+        ApiResponse<CustomerDto> response = ApiResponse.success(customerDto, "Customer found successfully");
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }
