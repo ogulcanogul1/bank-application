@@ -1,39 +1,72 @@
 package com.oglcn.bank.account.application.domain.core.entity;
 
+import com.oglcn.bank.account.application.domain.core.valueobject.AccountNumber;
+import com.oglcn.bank.account.application.domain.core.valueobject.Money;
 import com.oglcn.bank.entity.AggregateRoot;
-import com.oglcn.bank.valueobject.*;
+import com.oglcn.bank.valueobject.AccountId;
+import com.oglcn.bank.valueobject.AccountStatus;
+import com.oglcn.bank.valueobject.AccountType;
+import com.oglcn.bank.valueobject.CustomerId;
 
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class Account extends AggregateRoot<AccountId> {
 
     private final CustomerId customerId;
-    private final String accountNumber;
+    private AccountNumber accountNumber;
     private final AccountType accountType;
 
-    private Money money;
+    private final Money money;
     private AccountStatus accountStatus;
-    private ZonedDateTime openingDate;
-    private ZonedDateTime inactiveDate;
-    private ZonedDateTime closingDate;
 
+
+    private List<AccountStatusHistory> accountStatusHistories = new ArrayList<>();
+
+    public void setAccountStatusHistories(List<AccountStatusHistory> accountStatusHistories) {
+        this.accountStatusHistories = new ArrayList<>(accountStatusHistories);
+    }
+
+    public void assignAccountNumber(AccountNumber accountNumber) {
+        if(accountNumber == null)
+            throw new IllegalArgumentException("Account number cannot be null");
+        if(this.accountNumber != null){
+            throw new IllegalStateException("Account number already assigned");
+        }
+        this.accountNumber = accountNumber;
+    }
 
 
     public void initialiazeAccount(){
         super.setId(new AccountId(UUID.randomUUID()));
         accountSetActive();
-        openingDate=ZonedDateTime.now();
-        money = Money.ZERO;
+    }
+
+    private static void validateCustomerId(CustomerId customerId){
+        if(customerId == null){
+            throw new IllegalArgumentException("CustomerId is null");
+        }
     }
 
     public void accountSetActive(){
 
+        if(this.accountStatus == null){
+            initialStatusConfig();
+            return;
+        }
         if(this.accountStatus.equals(AccountStatus.ACTIVE)){
             throw new IllegalStateException("Account is already active");
         }
-
         this.accountStatus = AccountStatus.ACTIVE;
+        accountStatusHistories.add(new AccountStatusHistory(AccountStatus.ACTIVE, ZonedDateTime.now()));
+
+    }
+
+    private void initialStatusConfig(){
+        this.accountStatus = AccountStatus.ACTIVE;
+        accountStatusHistories.add(new AccountStatusHistory(AccountStatus.ACTIVE, ZonedDateTime.now()));
     }
 
 
@@ -42,7 +75,7 @@ public class Account extends AggregateRoot<AccountId> {
             throw new IllegalStateException("Account is already inactive");
         }
         this.accountStatus = AccountStatus.INACTIVE;
-        this.inactiveDate = ZonedDateTime.now();
+        accountStatusHistories.add(new AccountStatusHistory(AccountStatus.INACTIVE, ZonedDateTime.now()));
     }
 
     public void accountSetClosed(){
@@ -50,7 +83,7 @@ public class Account extends AggregateRoot<AccountId> {
             throw new IllegalStateException("Account is already closed");
         }
         this.accountStatus = AccountStatus.CLOSED;
-        this.closingDate = ZonedDateTime.now();
+        accountStatusHistories.add(new AccountStatusHistory(AccountStatus.CLOSED, ZonedDateTime.now()));
     }
 
 
@@ -58,7 +91,7 @@ public class Account extends AggregateRoot<AccountId> {
         return customerId;
     }
 
-    public String getAccountNumber() {
+    public AccountNumber getAccountNumber() {
         return accountNumber;
     }
 
@@ -74,26 +107,20 @@ public class Account extends AggregateRoot<AccountId> {
         return accountStatus;
     }
 
-
-
-    public ZonedDateTime getOpeningDate() {
-        return openingDate;
+    public List<AccountStatusHistory> getAccountStatusHistories() {
+        return accountStatusHistories;
     }
 
-    public ZonedDateTime getClosingDate() {
-        return closingDate;
-    }
-    public ZonedDateTime getInactiveDate() {
-        return inactiveDate;
-    }
+
+
 
     private Account(Builder builder) {
         super.setId(builder.id);
         this.customerId = builder.customerId;
-        this.accountNumber = builder.accountNumber;
         this.money = builder.money;
         this.accountType = builder.accountType;
         this.accountStatus = builder.accountStatus;
+        this.accountNumber = builder.accountNumber;
     }
 
     public static Builder builder() {
@@ -102,10 +129,10 @@ public class Account extends AggregateRoot<AccountId> {
 
     public static final class Builder {
         private CustomerId customerId;
-        private String accountNumber;
         private Money money;
         private AccountType accountType;
         private AccountStatus accountStatus;
+        private AccountNumber accountNumber;
         private AccountId id;
 
         private Builder() {
@@ -116,10 +143,7 @@ public class Account extends AggregateRoot<AccountId> {
             return this;
         }
 
-        public Builder withAccountNumber(String accountNumber) {
-            this.accountNumber = accountNumber;
-            return this;
-        }
+
 
         public Builder withMoney(Money money) {
             this.money = money;
@@ -136,12 +160,18 @@ public class Account extends AggregateRoot<AccountId> {
             return this;
         }
 
+        public Builder withAccountNumber(AccountNumber accountNumber) {
+            this.accountNumber = accountNumber;
+            return this;
+        }
+
         public Builder withId(AccountId id) {
             this.id = id;
             return this;
         }
 
         public Account build() {
+            validateCustomerId(customerId);
             return new Account(this);
         }
     }

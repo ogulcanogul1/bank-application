@@ -13,6 +13,12 @@
     <module>account-service</module>
     <module>transaction-service</module>
     <module>common</module>
+      <module>transaction-service/transaction-application</module>
+      <module>transaction-service/transaction-container</module>
+      <module>transaction-service/transaction-dataaccess</module>
+      <module>transaction-service/transaction-domain</module>
+      <module>transaction-service/transaction-domain/transaction-application-service</module>
+      <module>transaction-service/transaction-domain/transaction-domain-core</module>
   </modules>
 
 
@@ -38,6 +44,13 @@
   <dependencyManagement>
 
       <dependencies>
+
+          <dependency>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-starter-webflux</artifactId>
+              <version>3.5.3</version>
+          </dependency>
+
           <dependency>
               <groupId>org.postgresql</groupId>
               <artifactId>postgresql</artifactId>
@@ -135,6 +148,37 @@
           <dependency>
               <groupId>com.oglcn.bank</groupId>
               <artifactId>account-container</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+
+
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>transaction-application</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>transaction-application-service</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>transaction-container</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>transaction-dataaccess</artifactId>
+              <version>${project.version}</version>
+          </dependency>
+
+          <dependency>
+              <groupId>com.oglcn.bank</groupId>
+              <artifactId>transaction-domain-core</artifactId>
               <version>${project.version}</version>
           </dependency>
 
