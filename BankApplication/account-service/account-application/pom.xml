@@ -20,6 +20,11 @@
     <dependencies>
 
         <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter</artifactId>
+        </dependency>
+
+        <dependency>
             <groupId>com.oglcn.bank</groupId>
             <artifactId>account-application-service</artifactId>
         </dependency>

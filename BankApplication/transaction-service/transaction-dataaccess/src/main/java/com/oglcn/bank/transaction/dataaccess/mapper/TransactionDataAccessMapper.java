@@ -22,7 +22,7 @@ public class TransactionDataAccessMapper {
                 .transactionStatus(transaction.getStatus())
                 .createdAt(transaction.getInitiatedAt())
                 .completedAt(transaction.getCompletedAt())
-                .failureReason(transaction.getFailureReason().getReason())
+                .failureReason(transaction.getFailureReason() != null ? transaction.getFailureReason().getReason() : null)
                 .build();
     }
 
@@ -36,7 +36,7 @@ public class TransactionDataAccessMapper {
                 .withStatus(transactionEntity.getTransactionStatus())
                 .withInitiatedAt(transactionEntity.getCreatedAt())
                 .withCompletedAt(transactionEntity.getCompletedAt())
-                .withFailureReason(new FailureReason(transactionEntity.getFailureReason()))
+                .withFailureReason(new FailureReason(transactionEntity.getFailureReason() != null ? transactionEntity.getFailureReason() : null))
                 .build();
     }
 }

@@ -5,5 +5,6 @@ public enum TransactionStatus {
     SUCCESS,          // Para çekildi, işlem tamamlandı
     FAILED,           // İşlem başarısız
     REVERSE_PENDING,  // İade talebi başlatıldı, para henüz gelmedi
-    REVERSED          // Para geri ödendi, işlem tamamlandı
+    REVERSED,          // Para geri ödendi, işlem tamamlandı
+    REVERSE_FAILED
 }

@@ -19,9 +19,20 @@ public class Account extends AggregateRoot<AccountId> {
     private AccountNumber accountNumber;
     private final AccountType accountType;
 
-    private final Money money;
+    private Money money;
     private AccountStatus accountStatus;
 
+
+    public void setMoney(Money money) {
+        if (money == null) {
+            throw new IllegalArgumentException("money cannot be null");
+        }
+
+        if(!money.isGreaterThanZero()){
+            throw new IllegalArgumentException("money must be greater than zero");
+        }
+        this.money = money;
+    }
 
     private List<AccountStatusHistory> accountStatusHistories = new ArrayList<>();
 

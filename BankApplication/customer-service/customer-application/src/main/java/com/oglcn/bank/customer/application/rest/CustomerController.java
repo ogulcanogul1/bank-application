@@ -5,6 +5,7 @@ import com.oglcn.bank.customer.application.service.ports.input.service.CustomerA
 import com.oglcn.bank.response.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,6 +16,9 @@ import java.util.UUID;
 @RequestMapping("/api/v1/customers")
 @RequiredArgsConstructor
 public class CustomerController {
+
+    @Value("${api.message}")
+    private String activeProfile;
 
     private final CustomerApplicationService customerApplicationService;
 
@@ -58,5 +62,10 @@ public class CustomerController {
         ApiResponse<UpdateCustomerResponse> response = ApiResponse.success(customerResponse,"Customer updated successfully");
 
         return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/getActiveProfile")
+    public String getActiveProfile(){
+        return activeProfile;
     }
 }

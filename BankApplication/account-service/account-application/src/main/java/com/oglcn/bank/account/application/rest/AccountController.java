@@ -6,6 +6,8 @@ import com.oglcn.bank.account.application.service.dto.CreateAccountResponse;
 import com.oglcn.bank.account.application.service.ports.input.AccountApplicationService;
 import com.oglcn.bank.response.ApiResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +18,11 @@ import java.util.UUID;
 @RequestMapping("/api/v1/accounts")
 @RequiredArgsConstructor
 public class AccountController {
+
+    @Value("${api.message}")
+    private String activeProfile;
+    @Autowired
+    private ApiProperties apiProperties;
 
     private final AccountApplicationService accountApplicationService;
 
@@ -65,5 +72,10 @@ public class AccountController {
         ApiResponse<AccountDto> response = ApiResponse.success(accountDto,"Account closed successfully");
 
         return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/getActiveProfile")
+    public String getActiveProfile(){
+        return apiProperties.getMessage();
     }
 }

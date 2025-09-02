@@ -11,9 +11,6 @@ public class FailureReason {
     }
 
     public FailureReason(String reason) {
-        if (reason == null || reason.isBlank()) {
-            throw new IllegalArgumentException("Failure reason cannot be blank");
-        }
         this.reason = reason;
     }
 

@@ -7,7 +7,6 @@ import com.oglcn.bank.customer.application.service.ports.output.CustomerReposito
 import com.oglcn.bank.customer.domain.core.CustomerDomainService;
 import com.oglcn.bank.customer.domain.core.entity.Customer;
 import com.oglcn.bank.customer.domain.core.event.CustomerCreatedEvent;
-import com.oglcn.bank.event.DomainEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -15,7 +14,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class CreateCustomerHandler {
 
-    private final DomainEvent<Object> customerCreatedEvent;
     private final CustomerDomainService customerDomainService;
     private final CustomerRepository customerRepository;
     private final CustomerDataMapper customerDataMapper;
@@ -25,7 +23,6 @@ public class CreateCustomerHandler {
         CustomerCreatedEvent event = customerDomainService.validateAndInitiateCustomer(customer);
         customerRepository.saveCustomer(customer);
 
-        customerCreatedEvent.publish(event);
 
        return customerDataMapper.customerToCreateCustomerResponse(customer);
     }

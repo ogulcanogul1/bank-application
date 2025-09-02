@@ -25,6 +25,12 @@ public class Transaction extends AggregateRoot<TransactionId> {
         this.initiatedAt=ZonedDateTime.now();
     }
 
+    public void initializeReversedTransaction(){
+        super.setId(new TransactionId(UUID.randomUUID()));
+        this.status=TransactionStatus.PENDING;
+        this.initiatedAt=ZonedDateTime.now();
+    }
+
     public void transactionStatusSetSuccess(){
         if(this.status==TransactionStatus.SUCCESS){
             throw new TransactionException("status already success.");
@@ -37,7 +43,13 @@ public class Transaction extends AggregateRoot<TransactionId> {
         if(this.status==TransactionStatus.FAILED){
             throw  new TransactionException("status already failure.");
         }
-        this.status=TransactionStatus.FAILED;
+
+        if(this.status==TransactionStatus.REVERSE_PENDING){
+            this.status=TransactionStatus.REVERSE_FAILED;
+        }
+        else{
+            this.status=TransactionStatus.FAILED;
+        }
         this.completedAt = ZonedDateTime.now();
     }
 
@@ -55,6 +67,8 @@ public class Transaction extends AggregateRoot<TransactionId> {
         this.status=TransactionStatus.REVERSED;
         this.completedAt = ZonedDateTime.now();
     }
+
+
 
 
 
@@ -84,6 +98,10 @@ public class Transaction extends AggregateRoot<TransactionId> {
 
     public FailureReason getFailureReason() {
         return failureReason;
+    }
+
+    public void setFailureReason(FailureReason failureReason) {
+        this.failureReason = failureReason;
     }
 
 

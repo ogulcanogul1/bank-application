@@ -19,6 +19,8 @@
       <module>transaction-service/transaction-domain</module>
       <module>transaction-service/transaction-domain/transaction-application-service</module>
       <module>transaction-service/transaction-domain/transaction-domain-core</module>
+      <module>config-server</module>
+      <module>eureka-server</module>
   </modules>
 
 
@@ -32,6 +34,8 @@
       <spring-tx.version>6.2.7</spring-tx.version>
       <mysql-connector.version>8.4.0</mysql-connector.version>
       <postgresql.version>42.7.3</postgresql.version>
+      <spring-kafka.version>3.3.8</spring-kafka.version>
+      <spring-cloud.version>2025.0.0</spring-cloud.version>
   </properties>
 
     <parent>
@@ -44,6 +48,12 @@
   <dependencyManagement>
 
       <dependencies>
+
+          <dependency>
+              <groupId>org.springframework.kafka</groupId>
+              <artifactId>spring-kafka</artifactId>
+              <version>${spring-kafka.version}</version>
+          </dependency>
 
           <dependency>
               <groupId>org.springframework.boot</groupId>
@@ -180,6 +190,58 @@
               <groupId>com.oglcn.bank</groupId>
               <artifactId>transaction-domain-core</artifactId>
               <version>${project.version}</version>
+          </dependency>
+
+          <dependency>
+              <groupId>org.springframework.cloud</groupId>
+              <artifactId>spring-cloud-dependencies</artifactId>
+              <version>${spring-cloud.version}</version>
+              <type>pom</type>
+              <scope>import</scope>
+          </dependency>
+
+          <dependency>
+              <groupId>org.springframework.cloud</groupId>
+              <artifactId>spring-cloud-config-server</artifactId>
+              <version>4.3.0</version>
+          </dependency>
+
+          <dependency>
+              <groupId>org.springframework.cloud</groupId>
+              <artifactId>spring-cloud-starter-config</artifactId>
+              <version>4.3.0</version>
+          </dependency>
+
+          <dependency>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-starter-actuator</artifactId>
+              <version>3.5.3</version>
+          </dependency>
+
+          <dependency>
+              <groupId>org.springframework.cloud</groupId>
+              <artifactId>spring-cloud-starter</artifactId>
+              <version> 4.3.0</version>
+          </dependency>
+
+          <dependency>
+              <groupId>org.springframework.cloud</groupId>
+              <artifactId>spring-cloud-starter-bus-amqp</artifactId>
+              <version>4.3.0</version>
+          </dependency>
+
+          <dependency>
+              <groupId>org.springframework.cloud</groupId>
+              <artifactId>spring-cloud-dependencies</artifactId>
+              <version>${spring-cloud.version}</version>
+              <type>pom</type>
+              <scope>import</scope>
+          </dependency>
+
+          <dependency>
+              <groupId>org.springframework.cloud</groupId>
+              <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+              <version>4.2.0</version>
           </dependency>
 
       </dependencies>

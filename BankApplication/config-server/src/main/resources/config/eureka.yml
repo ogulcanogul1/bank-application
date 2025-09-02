@@ -1,0 +1,16 @@
+server:
+  port: 8090
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # DEV ortamında istersen kapatabilirsin (prod'da genelde TRUE kalır)
+    enable-self-preservation: true
+    eviction-interval-timer-in-ms: 60000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
