@@ -6,9 +6,11 @@ import com.oglcn.bank.customer.application.service.exception.PhoneNumberAlreadyE
 import com.oglcn.bank.customer.application.service.handler.*;
 import com.oglcn.bank.customer.application.service.ports.input.service.CustomerApplicationService;
 import com.oglcn.bank.customer.application.service.ports.output.CustomerRepository;
+import com.oglcn.bank.customer.domain.core.entity.Customer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -39,6 +41,19 @@ public class CustomerApplicationServiceImpl implements CustomerApplicationServic
         checkEmail(updateRequest.getContactInformation().getEmail());
         checkPhoneNumber(updateRequest.getContactInformation().getPhoneNumber());
         return updateCustomerHandler.handle(customerId,updateRequest);
+    }
+
+    @Override
+    public boolean isCustomerExists(UUID customerId) {
+        boolean control = false;
+        Optional<Customer> customer = customerRepository.findById(customerId);
+
+        if(customer.isPresent()){
+            control = true;
+        }
+
+        return control;
+
     }
 
     @Override

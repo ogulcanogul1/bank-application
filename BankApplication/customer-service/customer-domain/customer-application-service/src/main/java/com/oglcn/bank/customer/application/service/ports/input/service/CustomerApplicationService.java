@@ -15,6 +15,7 @@ public interface CustomerApplicationService {
     CustomerDto getCustomerByEmail(String email);
 
     CustomerDto getCustomerByPhone(String phoneNumber);
+    public boolean isCustomerExists(UUID customerId);
 
 
 }

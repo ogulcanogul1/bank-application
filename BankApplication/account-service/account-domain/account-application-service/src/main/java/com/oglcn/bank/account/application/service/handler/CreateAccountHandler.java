@@ -4,6 +4,7 @@ import com.oglcn.bank.account.application.domain.core.entity.Account;
 import com.oglcn.bank.account.application.domain.core.valueobject.AccountNumber;
 import com.oglcn.bank.account.application.service.dto.CreateAccountRequest;
 import com.oglcn.bank.account.application.service.dto.CreateAccountResponse;
+import com.oglcn.bank.account.application.service.feignclient.CustomerFeignClient;
 import com.oglcn.bank.account.application.service.mapper.AccountDataMapper;
 import com.oglcn.bank.account.application.service.ports.output.AccountRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,10 +19,17 @@ public class CreateAccountHandler {
     private final AccountDataMapper accountDataMapper;
     private final AccountRepository accountRepository;
     private static final Random random = new Random();
+    private final CustomerFeignClient customerFeignClient;
 
     // todo : Customer microservice'inde customer kontrol yap. Eğer customer yoksa işleme devam etme.
 
     public CreateAccountResponse handle(CreateAccountRequest createAccountRequest) {
+
+        Boolean control = customerFeignClient.isCustomerExists(createAccountRequest.customerId()).getBody().getData();
+
+        if(!control){
+            throw new RuntimeException("Account not created successfuly! Customer not found!");
+        }
 
         Account account = accountDataMapper.createAccountRequestToAccount(createAccountRequest);
 

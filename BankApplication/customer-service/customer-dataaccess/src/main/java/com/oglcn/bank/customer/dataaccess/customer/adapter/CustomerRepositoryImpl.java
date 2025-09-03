@@ -57,7 +57,15 @@ public class CustomerRepositoryImpl implements CustomerRepository {
 
         Optional<CustomerEntity> customerEntity = customerJpaRepository.findById(customerId);
 
-        Customer customer = customerDataAccessMapper.customerEntityToCustomer(customerEntity.get());
+
+        Customer customer;
+        if (customerEntity.isPresent()) {
+            customer = customerDataAccessMapper.customerEntityToCustomer(customerEntity.get());
+        }
+        else{
+            customer = null;
+        }
+
         return Optional.ofNullable(customer);
     }
 }

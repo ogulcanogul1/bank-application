@@ -64,6 +64,14 @@ public class CustomerController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    @GetMapping(value = "isCustomerExists/{customerId}",consumes ="application/json" )
+    ResponseEntity<ApiResponse<Boolean>> isCustomerExists(@PathVariable UUID customerId) {
+        boolean control = customerApplicationService.isCustomerExists(customerId);
+        ApiResponse<Boolean> response = ApiResponse.success(control,"Customer is found:" + control);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+
     @GetMapping("/getActiveProfile")
     public String getActiveProfile(){
         return activeProfile;
