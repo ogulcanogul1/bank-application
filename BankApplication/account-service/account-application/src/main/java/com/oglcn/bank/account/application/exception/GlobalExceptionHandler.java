@@ -22,6 +22,7 @@ public class GlobalExceptionHandler {
         log.error("Error occurred: ", ex);
 
         AccountTransactionFailedEvent failedEvent = new AccountTransactionFailedEvent(
+                ex.getCorrelationId(),
                 ex.getTransactionId(),
                 ex.getReceiverAccount(),
                 ex.getSenderAccount(),

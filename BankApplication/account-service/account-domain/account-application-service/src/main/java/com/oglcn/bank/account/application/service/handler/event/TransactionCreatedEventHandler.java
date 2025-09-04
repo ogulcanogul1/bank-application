@@ -40,9 +40,11 @@ public class TransactionCreatedEventHandler {
 
 
         accountRepository.save(receiverAccount);
+
         accountRepository.save(senderAccount);
         transactionSuccessEventPublisher.publish(
                 new AccountTransactionSuccessEvent(
+                        transactionCreatedEvent.correlationId(),
                         transactionCreatedEvent.transactionId(),
                         transactionCreatedEvent.senderAccountId(),
                         transactionCreatedEvent.receiverAccountId()

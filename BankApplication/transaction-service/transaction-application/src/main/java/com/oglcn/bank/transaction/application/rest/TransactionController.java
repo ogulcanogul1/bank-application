@@ -6,6 +6,9 @@ import com.oglcn.bank.transaction.application.service.port.dto.CreateTransaction
 import com.oglcn.bank.transaction.application.service.port.dto.ReversedTransactionResponse;
 import com.oglcn.bank.transaction.application.service.port.dto.TransactionDto;
 import com.oglcn.bank.transaction.application.service.port.input.TransactionApplicationService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -17,6 +20,8 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1")
 public class TransactionController {
+
+    private static final Logger log = LoggerFactory.getLogger(TransactionController.class);
 
     @Value("${api.message}")
     private String activeProfile;
@@ -32,9 +37,11 @@ public class TransactionController {
     public ResponseEntity<ApiResponse<CreateTransactionResponse>> createTransaction(
            @RequestBody CreateTransactionRequest createTransactionRequest
     ){
-        CreateTransactionResponse createTransactionResponse = transactionApplicationService.createTransaction(createTransactionRequest);
-
+        String correlationId = MDC.get("correlationId");
+        CreateTransactionResponse createTransactionResponse = transactionApplicationService.createTransaction(createTransactionRequest,correlationId);
         ApiResponse<CreateTransactionResponse> response = ApiResponse.success(createTransactionResponse,"Transaction created successfuly!");
+
+        log.info("Transaction created successfuly!");
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
@@ -53,9 +60,13 @@ public class TransactionController {
     public ResponseEntity<ApiResponse<ReversedTransactionResponse>> reversedTransactionUpdate(
             @PathVariable UUID transactionId
     ){
-        ReversedTransactionResponse reversedTransactionResponse = transactionApplicationService.reversedTransaction(transactionId);
+        String correlationId = MDC.get("correlationId");
+        ReversedTransactionResponse reversedTransactionResponse = transactionApplicationService.reversedTransaction(transactionId,correlationId);
+
 
         ApiResponse<ReversedTransactionResponse> response = ApiResponse.success(reversedTransactionResponse,"reversedTransactionUpdate successfuly!");
+
+        log.info("Transaction created successfuly! correlation id:" + correlationId);
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }

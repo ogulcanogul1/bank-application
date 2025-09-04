@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 public record TransactionReversedEvent(
+        String correlationId,
         UUID transactionId,
         UUID senderAccountId,
         UUID receiverAccountId,

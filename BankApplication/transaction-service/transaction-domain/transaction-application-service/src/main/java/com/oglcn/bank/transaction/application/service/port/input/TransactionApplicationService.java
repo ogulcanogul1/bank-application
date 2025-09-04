@@ -6,10 +6,10 @@ import java.util.UUID;
 
 public interface TransactionApplicationService {
 
-    CreateTransactionResponse createTransaction(CreateTransactionRequest request);
+    CreateTransactionResponse createTransaction(CreateTransactionRequest request,String correlationId);
 
     TransactionDto getTransactionById(UUID transactionId);
 
-    ReversedTransactionResponse reversedTransaction(UUID transactionId);
+    ReversedTransactionResponse reversedTransaction(UUID transactionId,String correlationId);
 
 }

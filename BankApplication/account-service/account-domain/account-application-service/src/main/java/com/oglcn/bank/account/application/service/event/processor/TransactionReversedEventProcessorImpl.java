@@ -22,6 +22,7 @@ public class TransactionReversedEventProcessorImpl implements TransactionReverse
         }
         catch (Exception e){
             throw new AccountOperationException(
+                    event.correlationId(),
                     e.getMessage(),
                     event.transactionId(),
                     event.senderAccountId(),

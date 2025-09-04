@@ -7,6 +7,7 @@ import com.oglcn.bank.transaction.application.service.port.mapper.TransactionDat
 import com.oglcn.bank.transaction.application.service.port.output.TransactionRepository;
 import com.oglcn.bank.transaction.domain.core.entity.Transaction;
 import com.oglcn.bank.transaction.domain.core.exception.TransactionException;
+import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,7 +28,7 @@ public class ReversedTransactionHandler {
     }
 
     @Transactional
-    public ReversedTransactionResponse handle(UUID transactionId) {
+    public ReversedTransactionResponse handle(UUID transactionId,String correlationId) {
 
         Transaction transaction = transactionControl(transactionId);
 
@@ -35,7 +36,9 @@ public class ReversedTransactionHandler {
 
        Transaction savedTransaction = transactionRepository.saveTransaction(transaction);
 
+
         transactionReversedEventPublisher.publish(new TransactionReversedEvent(
+                correlationId,
                 savedTransaction.getId().getValue(),
             savedTransaction.getSenderAccountId().getValue(),
             savedTransaction.getReceiverAccountId().getValue(),

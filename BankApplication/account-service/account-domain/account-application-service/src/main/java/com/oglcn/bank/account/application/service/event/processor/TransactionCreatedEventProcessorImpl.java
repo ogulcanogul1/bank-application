@@ -21,6 +21,7 @@ public class TransactionCreatedEventProcessorImpl implements TransactionCreatedE
         }
         catch (Exception e){
             throw new AccountOperationException(
+                    event.correlationId(),
                     e.getMessage(),
                     event.transactionId(),
                     event.senderAccountId(),

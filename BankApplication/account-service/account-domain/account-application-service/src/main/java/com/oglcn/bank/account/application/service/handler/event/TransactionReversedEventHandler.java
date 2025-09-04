@@ -39,6 +39,7 @@ public class TransactionReversedEventHandler {
         accountRepository.save(senderAccount);
 
         accountTransactionReversedSuccessEventPublisher.publish(new AccountTransactionReversedSuccessEvent(
+                event.correlationId(),
                 event.transactionId()
         ));
 

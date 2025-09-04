@@ -5,10 +5,13 @@ import com.oglcn.bank.valueobject.Currency;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-public record TransactionCreatedEvent(UUID transactionId,
+public record TransactionCreatedEvent(
+                                      String correlationId,
+                                      UUID transactionId,
                                       UUID senderAccountId,
                                       UUID receiverAccountId,
                                       BigDecimal amount,
                                       Currency  currency) implements TransactionEvent {
+
 
 }

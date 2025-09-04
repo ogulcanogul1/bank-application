@@ -18,8 +18,8 @@ public class TransactionApplicationServiceImpl implements TransactionApplication
     private final ReversedTransactionHandler reversedTransactionHandler;
 
     @Override
-    public CreateTransactionResponse createTransaction(CreateTransactionRequest request) {
-        return createTransactionHandler.handle(request);
+    public CreateTransactionResponse createTransaction(CreateTransactionRequest request,String correlationId) {
+        return createTransactionHandler.handle(request,correlationId);
     }
 
     @Override
@@ -28,7 +28,7 @@ public class TransactionApplicationServiceImpl implements TransactionApplication
     }
 
     @Override
-    public ReversedTransactionResponse reversedTransaction(UUID transactionId) {
-        return reversedTransactionHandler.handle(transactionId);
+    public ReversedTransactionResponse reversedTransaction(UUID transactionId,String correlationId) {
+        return reversedTransactionHandler.handle(transactionId,correlationId);
     }
 }
